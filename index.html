@@ -565,7 +565,7 @@ var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.santadial.a
   else if (!ANDROID_LIVE) document.getElementById("storenote").textContent = "Try a free sample call. On the App Store now, Android very soon.";
   // Until both stores are live: push visitors to follow us. Hidden once both are live.
   if (IOS_LIVE && ANDROID_LIVE) { $$(".js-prelaunch").forEach(function (e) { e.style.display = "none"; }); }
-  else if (!(ANDROID_LIVE && !isIOS)) { document.body.classList.add("prelaunch"); var dl = document.getElementById("dockline"); if (dl) dl.textContent = ANDROID_LIVE ? "iPhone coming very soon" : "Follow for free calls"; }
+  else if (!(ANDROID_LIVE && !isIOS)) { document.body.classList.add("prelaunch"); var dl = document.getElementById("dockline"); if (dl) dl.textContent = "Follow for free calls"; }
   // Festive countdown to Christmas morning (visitor's own clock)
   (function () {
     var box = document.getElementById("count"), lab = document.getElementById("sleeps");
