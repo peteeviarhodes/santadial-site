@@ -102,6 +102,8 @@ section{padding:64px 0;scroll-margin-top:70px}#price{scroll-margin-top:90px}
 .vplay:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
 .vcap{max-width:420px;color:var(--muted);font-size:14.5px}
 .vcap a{color:var(--gold2)}
+.callvid{justify-items:start;text-align:left;margin-top:12px}.callvid .vcap{max-width:340px}
+@media(max-width:939px){.callvid{justify-items:center;text-align:center}}
 
 h2{font-size:clamp(28px,4vw,42px);margin:10px 0 10px}
 h3{font-size:21px;margin-bottom:6px}
@@ -460,6 +462,11 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   <h2>A real chat, <span class="gold">different every time.</span></h2>
   <p>Santa listens to what your child says and replies to it. The grown-up chooses what Santa knows.</p>
   <p class="fine">An example only. The grown-up chooses what Santa knows, and every call goes differently.</p>
+  <div class="eyebrow" style="margin-top:26px">See it in action</div>
+  <div class="vid callvid">
+  <div class="vframe" id="vframe"><button class="vplay" id="vplay" type="button" aria-label="Play the reaction video from Truth with Love"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span>Watch the reaction video</span></button></div>
+  <p class="vcap">Shared by <a href="https://www.youtube.com/@TruthwithLoveChannel" rel="noopener" target="_blank">Truth with Love</a> on YouTube. The video loads from YouTube only when you press play.</p>
+ </div>
  </div>
  <div class="chat rv" role="img" aria-label="Example conversation between Santa and a child called Mia">
   <div class="who"><img src="img/santa.jpg" alt="" width="38" height="38"><div><b>Santa</b>North Pole</div><em>&#9679; Live</em></div>
@@ -490,13 +497,6 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  <blockquote class="rv"><p>"Ho ho ho! I was hoping you would ring me today."</p><cite>Santa, by the fire at the North Pole</cite></blockquote>
 </div></div>
 
-<section id="reaction"><div class="wrap">
- <div class="head rv"><div class="eyebrow">See it in action</div><h2>A <span class="gold">reaction to SantaDial</span></h2></div>
- <div class="vid rv">
-  <div class="vframe" id="vframe"><button class="vplay" id="vplay" type="button" aria-label="Play the reaction video from Truth with Love"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span>Watch the reaction video</span></button></div>
-  <p class="vcap">Shared by <a href="https://www.youtube.com/@TruthwithLoveChannel" rel="noopener" target="_blank">Truth with Love</a> on YouTube. The video loads from YouTube only when you press play.</p>
- </div>
-</div></section>
 <script>
 (function(){var b=document.getElementById('vplay'),f=document.getElementById('vframe');if(!b||!f)return;b.addEventListener('click',function(){var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/N3UB01QFhIE?autoplay=1&rel=0&playsinline=1';i.title='Santa Dial App reaction video';i.allow='autoplay; encrypted-media; picture-in-picture; web-share';i.referrerPolicy='strict-origin-when-cross-origin';i.allowFullscreen=true;i.loading='lazy';f.innerHTML='';f.appendChild(i);});})();
 </script>
@@ -642,7 +642,7 @@ var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.santadial.a
     if (a && !a.paused) { a.pause(); a.currentTime = 0; off(); return; }
     if (!a) {
       a = new Audio("audio/santadial-demo-call.mp3"); a.preload = "auto";
-      a.addEventListener("timeupdate", function () { var t = a.currentTime; card.classList.toggle("k1", t >= 0 && t < 3.1); card.classList.toggle("k2", t >= 3.1); });
+      a.addEventListener("timeupdate", function () { var t = a.currentTime; card.classList.toggle("k1", t >= 0 && t < 2.9); card.classList.toggle("k2", t >= 2.9); });
       a.addEventListener("ended", off); a.addEventListener("pause", function () { if (!a.ended && a.currentTime === 0) off(); });
     }
     a.currentTime = 0; card.classList.add("playing", "k1"); card.setAttribute("aria-pressed", "true");
