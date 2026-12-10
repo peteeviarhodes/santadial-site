@@ -410,6 +410,15 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .count.done .ctgrid{display:none}.count.done .cthead{margin:0;font-size:15px}
 @media(max-width:380px){.ct{min-width:56px}.ct b{font-size:30px}.ctgrid{gap:3px}}
 @media(prefers-reduced-motion:reduce){.cthead svg,.ctgrid>i,.ct.sec b.pop{animation:none}}
+.cardlink{display:block;text-decoration:none;color:inherit;cursor:pointer}
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 10px;border:1px solid rgba(233,194,122,.45);border-radius:12px;background:transparent;cursor:pointer;flex:none}
+.burger span{display:block;height:2px;border-radius:2px;background:#F6DFA8;transition:.2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:none;flex-direction:column;background:rgba(74,11,28,.98);border-top:1px solid rgba(233,194,122,.3);padding:6px 20px 14px}
+.mnav.open{display:flex}.mnav a{color:#FBF4E6;text-decoration:none;font-weight:600;font-size:17px;padding:14px 4px;border-bottom:1px solid rgba(233,194,122,.18)}.mnav a:last-child{border-bottom:0}
+.top .wrap{gap:10px}.top .brand span{white-space:nowrap}
+@media(max-width:400px){.top .brand span{font-size:19px}.top .brand img{width:40px;height:40px}.pill{padding:0 13px;font-size:14px}}
+@media(min-width:940px){.burger,.mnav,.mnav.open{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it a recording?", "acceptedAnswer": {"@type": "Answer", "text": "No. Santa answers live. He listens to what your child says and replies to it, so every call goes a little differently."}}, {"@type": "Question", "name": "Is Santa a real person?", "acceptedAnswer": {"@type": "Answer", "text": "No. Santa's voice is AI, and we say so up front. A grown-up sets everything up and stays in charge."}}, {"@type": "Question", "name": "How long is a call?", "acceptedAnswer": {"@type": "Answer", "text": "A call lasts up to about 5 minutes. Santa wraps up kindly, and may run slightly over so he can answer your child's last question."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Your first call is a free sample call, once per family. It is a short taste of the full call, which lasts up to about 5 minutes. After that it is 3 calls for £3.99 in the UK, paid once with no subscription. The price in your own store may differ."}}, {"@type": "Question", "name": "What does Santa need to know?", "acceptedAnswer": {"@type": "Answer", "text": "Just a first name. You can also tell him how to say it, their age, brothers and sisters, pets, wishes and what they are proud of. We never ask for a surname, address, school or photos."}}, {"@type": "Question", "name": "Can Santa ring us instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the grown-ups area you confirm your own UK mobile number with a text code and choose a time. Santa rings you then, and it uses one call."}}, {"@type": "Question", "name": "Is it safe for children?", "acceptedAnswer": {"@type": "Answer", "text": "Grown-ups set it up behind a grown-ups check. Santa never asks children for personal information. If a child shares something sensitive he responds kindly and points them to a trusted grown-up. The app has no adverts and no tracking."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "It is for anyone who loves Christmas. Many callers are children, and big kids, grandparents and whole families are just as welcome. A carer or family member can also set it up for an older person, for example someone with a learning disability."}}]}</script>
 </head>
@@ -419,7 +428,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  <a class="brand" href="./"><img src="img/logo-256.jpg" alt="SantaDial logo" width="46" height="46"><span>SantaDial<small>North Pole</small></span></a>
  <nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#call">A call</a><a href="#compare">Compare</a><a href="#price">Price</a><a href="#faq">Questions</a></nav>
  <a class="pill js-best" href="get/?src=home">Get the app</a>
-</div></header>
+ <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="#how">How it works</a><a href="#call">A call</a><a href="#compare">Compare</a><a href="#price">Price</a><a href="#faq">Questions</a></nav></header>
 
 <main>
 <div class="hero">
@@ -452,7 +463,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  <div class="cards why">
   <div class="wcard rv"><div class="viz" aria-hidden="true"><div class="tag"><small>Ho ho ho, hello</small><span class="names"><i>Maisie!</i><i>Noah!</i><i>Oria!</i><i>Alfie!</i></span><em>On the nice list</em></div></div><h3>He knows their name</h3><p>First name, how to say it, and the things they love.</p></div>
   <div class="wcard rv" id="demo" role="button" tabindex="0" aria-pressed="false" aria-label="Play a short sample call: a child asks Santa about the reindeer and he answers. AI voices."><div class="viz" aria-hidden="true"><span class="live">LIVE</span><span class="hearbtn"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><b>Tap to hear</b></span><div class="talk"><div class="b kid">Do the reindeer like carrots?</div><div class="b san"><img src="img/santa.jpg" alt="" width="30" height="30"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>They love them!</span></div></div></div><h3>He answers back, live</h3><p>Your child speaks and Santa replies. It is a conversation.</p></div>
-  <div class="wcard rv"><div class="viz" aria-hidden="true"><div class="rings"><div class="av"><img src="img/santa.jpg" alt="" width="70" height="70"></div><div><b>Santa is calling</b><span>Today, 5:30 pm</span><i class="ans"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></div></div></div><h3>Santa rings you</h3><p>Pick a time and Santa calls your mobile.</p></div>
+  <a class="wcard rv js-best cardlink" href="get/?src=home" aria-label="Santa is calling. Tap to get the SantaDial app"><div class="viz" aria-hidden="true"><div class="rings"><div class="av"><img src="img/santa.jpg" alt="" width="70" height="70"></div><div><b>Santa is calling</b><span>Today, 5:30 pm</span><i class="ans"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></div></div></div><h3>Santa rings you</h3><p>Pick a time and Santa calls your mobile.</p></a>
  </div>
 </div></section>
 
@@ -685,4 +696,11 @@ var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.santadial.a
 })();
 </script>
 <script src="snow.js"></script>
+<script>
+(function(){var b=document.getElementById("burger"),n=document.getElementById("mnav");if(!b||!n)return;
+function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Close menu":"Open menu");}
+b.addEventListener("click",function(){set(!n.classList.contains("open"));});
+n.addEventListener("click",function(e){if(e.target.tagName==="A")set(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});})();
+</script>
 </body></html>
